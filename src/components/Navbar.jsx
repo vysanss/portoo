@@ -8,6 +8,7 @@ const navLinks = [
   { label: 'P2MW 2024', href: '#p2mw' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Sertifikasi', href: '#certifications' },
   { label: 'Contact', href: '#contact' },
 ];
 

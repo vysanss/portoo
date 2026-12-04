@@ -5,6 +5,7 @@ import AboutSection from './components/AboutSection';
 import P2MWSection from './components/P2MWSection';
 import SkillsSection from './components/SkillsSection';
 import ProjectsSection from './components/ProjectsSection';
+import CertificationsSection from './components/CertificationsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 
@@ -19,6 +20,7 @@ function App() {
           <P2MWSection />
           <SkillsSection />
           <ProjectsSection />
+          <CertificationsSection />
           <ContactSection />
         </main>
         <Footer />

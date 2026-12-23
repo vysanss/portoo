@@ -8,6 +8,7 @@ import {
   Code2, ExternalLink, Calendar
 } from 'lucide-react';
 import { useThemeContext } from '../context/ThemeContext';
+import { useLanguage } from '../hooks/useLanguage';
 
 const GITHUB_USER = 'vysanss';
 
@@ -26,21 +27,21 @@ const fallbackEvents = [
     type: 'PushEvent',
     repo: 'vysanss/portoo',
     action: 'Pushed commits to main',
-    date: '12 Okt 2026',
+    createdAt: '2026-10-12T12:00:00',
   },
   {
     id: 'e2',
     type: 'CreateEvent',
     repo: 'vysanss/portoo',
     action: 'Created branch main in portfolio',
-    date: '12 Okt 2026',
+    createdAt: '2026-10-12T12:00:00',
   },
   {
     id: 'e3',
     type: 'PushEvent',
     repo: 'vysanss/project-kp-satpol-pp',
     action: 'Committed to repository',
-    date: 'Aktivitas Terbaru',
+    createdAt: null,
   },
 ];
 
@@ -119,6 +120,7 @@ const SkillBar = ({ name, level }) => (
 
 const SkillCard = ({ group, index }) => {
   const { category, icon: Icon, gradient, bg, border, size, skills } = group;
+  const { t } = useLanguage();
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -132,14 +134,15 @@ const SkillCard = ({ group, index }) => {
         <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${gradient} flex items-center justify-center shadow-sm`}>
           <Icon size={18} className="text-white" />
         </div>
-        <h3 className="font-bold text-slate-900 dark:text-white text-base">{category}</h3>
+        <h3 className="font-bold text-slate-900 dark:text-white text-base">{t(category)}</h3>
       </div>
-      {skills.map(skill => <SkillBar key={skill.name} name={skill.name} level={skill.level} />)}
+      {skills.map(skill => <SkillBar key={skill.name} name={t(skill.name)} level={skill.level} />)}
     </motion.div>
   );
 };
 
 const SkillsSection = () => {
+  const { t, lang, locale } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const { theme } = useThemeContext() || { theme: 'dark' };
@@ -227,23 +230,18 @@ const SkillsSection = () => {
           const eventsData = await eventsRes.json();
           if (Array.isArray(eventsData) && eventsData.length > 0 && isMounted) {
             const formatted = eventsData.slice(0, 4).map(e => {
-              const dateObj = new Date(e.created_at);
-              const formattedDate = dateObj.toLocaleDateString('id-ID', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-              });
-              let actionDesc = 'Aktivitas di repository';
-              if (e.type === 'PushEvent') actionDesc = 'Push commit terbaru';
-              else if (e.type === 'CreateEvent') actionDesc = `Membuat ${e.payload?.ref_type || 'cabang/repo'}`;
-              else if (e.type === 'WatchEvent') actionDesc = 'Starred repository';
+              let action = 'Aktivitas di repository';
+              if (e.type === 'PushEvent') action = 'Push commit terbaru';
+              else if (e.type === 'CreateEvent') action = 'Membuat {type}';
+              else if (e.type === 'WatchEvent') action = 'Starred repository';
 
               return {
                 id: e.id,
                 type: e.type,
                 repo: e.repo?.name || 'vysanss/repository',
-                action: actionDesc,
-                date: formattedDate,
+                action,
+                refType: e.payload?.ref_type || 'cabang/repo',
+                createdAt: e.created_at,
               };
             });
             setEvents(formatted);
@@ -258,9 +256,13 @@ const SkillsSection = () => {
     return () => { isMounted = false; };
   }, []);
 
+  const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  const streakLocale = lang === 'ja' || lang === 'ko' ? `&locale=${lang}` : '';
   const streakUrl = isDark
-    ? `https://streak-stats.demolab.com?user=${GITHUB_USER}&theme=tokyonight&hide_border=true&background=0d1117&ring=7c3aed&fire=22d3ee&currStreakLabel=a855f7`
-    : `https://streak-stats.demolab.com?user=${GITHUB_USER}&theme=default&hide_border=true&background=ffffff&ring=7c3aed&fire=0891b2&currStreakLabel=7c3aed`;
+    ? `https://streak-stats.demolab.com?user=${GITHUB_USER}&theme=tokyonight&hide_border=true&background=0d1117&ring=7c3aed&fire=22d3ee&currStreakLabel=a855f7${streakLocale}`
+    : `https://streak-stats.demolab.com?user=${GITHUB_USER}&theme=default&hide_border=true&background=ffffff&ring=7c3aed&fire=0891b2&currStreakLabel=7c3aed${streakLocale}`;
 
   const chartUrl = `https://ghchart.rshah.org/8b5cf6/${GITHUB_USER}`;
 
@@ -276,10 +278,10 @@ const SkillsSection = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-violet-600 dark:text-violet-400 mb-2 sm:mb-3">
-            Aktivitas & Keahlian
+            {t('Aktivitas & Keahlian')}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
-            GitHub Activity & Tech Stack
+            {t('GitHub Activity & Tech Stack')}
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto" />
         </motion.div>
@@ -291,7 +293,7 @@ const SkillsSection = () => {
               <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center flex-shrink-0 shadow-sm">
                 <GitBranch size={15} className="text-white" />
               </span>
-              <span>Live GitHub Activity</span>
+              <span>{t('Live GitHub Activity')}</span>
             </h3>
 
             <a
@@ -301,7 +303,7 @@ const SkillsSection = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-violet-100 dark:bg-slate-800 dark:hover:bg-violet-900/40 text-slate-700 hover:text-violet-600 dark:text-slate-300 dark:hover:text-violet-300 text-xs font-semibold transition-all duration-200"
             >
               <Code2 size={13} />
-              @{GITHUB_USER} di GitHub
+              {t('@{user} di GitHub', { user: GITHUB_USER })}
               <ExternalLink size={11} />
             </a>
           </div>
@@ -346,7 +348,7 @@ const SkillsSection = () => {
               <div className="text-center px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
                 <div className="flex items-center justify-center gap-1 text-violet-600 dark:text-violet-400 mb-0.5">
                   <FolderGit2 size={13} />
-                  <span className="text-xs font-semibold">Repos</span>
+                  <span className="text-xs font-semibold">{t('Repos')}</span>
                 </div>
                 <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">{profile.repos}</p>
               </div>
@@ -354,7 +356,7 @@ const SkillsSection = () => {
               <div className="text-center px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
                 <div className="flex items-center justify-center gap-1 text-cyan-600 dark:text-cyan-400 mb-0.5">
                   <Users size={13} />
-                  <span className="text-xs font-semibold">Followers</span>
+                  <span className="text-xs font-semibold">{t('Followers')}</span>
                 </div>
                 <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">{profile.followers}</p>
               </div>
@@ -362,7 +364,7 @@ const SkillsSection = () => {
               <div className="text-center px-3 py-2 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
                 <div className="flex items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400 mb-0.5">
                   <Activity size={13} />
-                  <span className="text-xs font-semibold">Following</span>
+                  <span className="text-xs font-semibold">{t('Following')}</span>
                 </div>
                 <p className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">{profile.following}</p>
               </div>
@@ -383,9 +385,9 @@ const SkillsSection = () => {
                 <div className="flex items-center justify-between mb-4">
                   <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Code2 size={16} className="text-violet-500" />
-                    Bahasa Pemrograman Terbanyak
+                    {t('Bahasa Pemrograman Terbanyak')}
                   </h4>
-                  <span className="text-[11px] font-mono text-slate-400">Top Languages</span>
+                  <span className="text-[11px] font-mono text-slate-400">{t('Top Languages')}</span>
                 </div>
 
                 {/* Multi-color language distribution progress bar */}
@@ -419,7 +421,7 @@ const SkillsSection = () => {
               </div>
 
               <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60">
-                * Dihitung secara otomatis berdasarkan seluruh public repository aktif.
+                {t('* Dihitung secara otomatis berdasarkan seluruh public repository aktif.')}
               </p>
             </motion.div>
 
@@ -435,11 +437,11 @@ const SkillsSection = () => {
                 <div className="flex items-center justify-between mb-4">
                   <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                     <Flame size={16} className="text-amber-500" />
-                    GitHub Streak & Komitmen
+                    {t('GitHub Streak & Komitmen')}
                   </h4>
                   <span className="text-[11px] font-mono text-emerald-500 flex items-center gap-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Active
+                    {t('Active')}
                   </span>
                 </div>
 
@@ -457,8 +459,8 @@ const SkillsSection = () => {
                 ) : (
                   <div className="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 text-center mb-4">
                     <Flame size={24} className="text-amber-500 mx-auto mb-1" />
-                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">Konsisten Dalam Coding & Software Design</p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Mempertahankan alur belajar dan push berkala di GitHub.</p>
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">{t('Konsisten Dalam Coding & Software Design')}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{t('Mempertahankan alur belajar dan push berkala di GitHub.')}</p>
                   </div>
                 )}
 
@@ -466,7 +468,7 @@ const SkillsSection = () => {
                 <div className="space-y-2">
                   <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1.5">
                     <GitCommit size={13} className="text-violet-500" />
-                    Riwayat Event Terkini:
+                    {t('Riwayat Event Terkini:')}
                   </p>
                   {events.map((ev) => (
                     <div
@@ -479,11 +481,11 @@ const SkillsSection = () => {
                           {ev.repo}
                         </span>
                         <span className="text-[11px] text-slate-400 hidden sm:inline truncate">
-                          ({ev.action})
+                          ({t(ev.action, { type: t(ev.refType) })})
                         </span>
                       </div>
                       <span className="text-[10px] font-mono text-slate-400 flex-shrink-0">
-                        {ev.date}
+                        {ev.createdAt ? formatDate(ev.createdAt) : t('Aktivitas Terbaru')}
                       </span>
                     </div>
                   ))}
@@ -504,11 +506,11 @@ const SkillsSection = () => {
               <div className="flex items-center gap-2">
                 <Calendar size={16} className="text-violet-500" />
                 <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                  Kalender Kontribusi GitHub (Heatmap)
+                  {t('Kalender Kontribusi GitHub (Heatmap)')}
                 </h4>
               </div>
               <span className="text-xs text-slate-400">
-                1 Tahun Terakhir
+                {t('1 Tahun Terakhir')}
               </span>
             </div>
 
@@ -525,7 +527,7 @@ const SkillsSection = () => {
             </div>
 
             <div className="flex items-center justify-between pt-3 mt-1 text-[11px] text-slate-400 dark:text-slate-500">
-              <span>Kurang aktif</span>
+              <span>{t('Kurang aktif')}</span>
               <div className="flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-sm bg-slate-200 dark:bg-slate-800" />
                 <span className="w-2.5 h-2.5 rounded-sm bg-violet-300 dark:bg-violet-900" />
@@ -533,7 +535,7 @@ const SkillsSection = () => {
                 <span className="w-2.5 h-2.5 rounded-sm bg-violet-500 dark:bg-violet-500" />
                 <span className="w-2.5 h-2.5 rounded-sm bg-violet-600 dark:bg-violet-400" />
               </div>
-              <span>Sangat aktif</span>
+              <span>{t('Sangat aktif')}</span>
             </div>
           </motion.div>
         </div>
@@ -544,7 +546,7 @@ const SkillsSection = () => {
             <span className="w-7 h-7 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center flex-shrink-0 shadow-sm">
               <Server size={15} className="text-white" />
             </span>
-            Keahlian Teknis & Tech Stack
+            {t('Keahlian Teknis & Tech Stack')}
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {skillGroups.map((group, i) => (

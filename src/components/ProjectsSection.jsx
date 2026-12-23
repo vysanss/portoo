@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState, useEffect } from 'react';
 import { ExternalLink, Code2, Star, GitFork, BookOpen, RefreshCw } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 
 // Language colors
 const langColors = {
@@ -36,6 +37,7 @@ const descriptionFallback = {
 };
 
 const RepoCard = ({ repo, index, featured = false }) => {
+  const { t } = useLanguage();
   const langColor = langColors[repo.language] || langColors['default'];
 
   return (
@@ -64,14 +66,14 @@ const RepoCard = ({ repo, index, featured = false }) => {
           </div>
           {featured && (
             <span className="flex-shrink-0 flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white text-[11px] font-bold">
-              <Star size={9} fill="currentColor" /> Featured
+              <Star size={9} fill="currentColor" /> {t('Featured')}
             </span>
           )}
         </div>
 
         {/* Description */}
         <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed flex-1 mb-4 line-clamp-3">
-          {repo.description || descriptionFallback[repo.name] || 'Repository GitHub Muhamad Luthfi Hamdani.'}
+          {repo.description || t(descriptionFallback[repo.name] || 'Repository GitHub Muhamad Luthfi Hamdani.')}
         </p>
 
         {/* Footer */}
@@ -100,7 +102,7 @@ const RepoCard = ({ repo, index, featured = false }) => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-800 dark:hover:text-violet-300 transition-colors"
           >
-            <Code2 size={13} /> Code
+            <Code2 size={13} /> {t('Code')}
             <ExternalLink size={11} />
           </a>
         </div>
@@ -112,6 +114,7 @@ const RepoCard = ({ repo, index, featured = false }) => {
 const FEATURED = 'ecoscope_wonosobo';
 
 const ProjectsSection = () => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [repos, setRepos] = useState([]);
@@ -147,10 +150,10 @@ const ProjectsSection = () => {
           className="text-center mb-12 sm:mb-16"
         >
           <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-violet-600 dark:text-violet-400 mb-2 sm:mb-3">
-            Portfolio Teknis
+            {t('Portfolio Teknis')}
           </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
-            GitHub Repositories
+            {t('GitHub Repositories')}
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-4" />
           <a
@@ -169,7 +172,7 @@ const ProjectsSection = () => {
           <div className="flex justify-center items-center py-20">
             <div className="flex flex-col items-center gap-3">
               <div className="w-10 h-10 rounded-full border-4 border-violet-200 dark:border-violet-900 border-t-violet-600 animate-spin" />
-              <p className="text-sm text-slate-400">Memuat repository...</p>
+              <p className="text-sm text-slate-400">{t('Memuat repository...')}</p>
             </div>
           </div>
         )}
@@ -177,9 +180,9 @@ const ProjectsSection = () => {
         {error && (
           <div className="flex justify-center py-16">
             <div className="text-center">
-              <p className="text-slate-500 dark:text-slate-400 mb-4">Gagal memuat repository.</p>
+              <p className="text-slate-500 dark:text-slate-400 mb-4">{t('Gagal memuat repository.')}</p>
               <button onClick={fetchRepos} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 text-sm font-medium hover:bg-violet-200 transition-colors">
-                <RefreshCw size={14} /> Coba lagi
+                <RefreshCw size={14} /> {t('Coba lagi')}
               </button>
             </div>
           </div>

@@ -58,3 +58,16 @@
     }
   }
 }
+
+/* Font dan pemenggalan baris untuk Jepang & Korea */
+:root:lang(ja) {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans JP', 'Yu Gothic', 'Hiragino Sans', sans-serif;
+}
+:root:lang(ko) {
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+  word-break: keep-all;
+}
+:root:lang(ja) :is(em, .italic),
+:root:lang(ko) :is(em, .italic) {
+  font-style: normal;
+}

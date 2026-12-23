@@ -1,4 +1,5 @@
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider } from './context/LanguageContext';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import AboutSection from './components/AboutSection';
@@ -13,20 +14,22 @@ import Footer from './components/Footer';
 function App() {
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-300 overflow-x-hidden">
-        <Navbar />
-        <main className="overflow-x-hidden">
-          <HeroSection />
-          <AboutSection />
-          <P2MWSection />
-          <SkillsSection />
-          <WebsitesSection />
-          <ProjectsSection />
-          <CertificationsSection />
-          <ContactSection />
-        </main>
-        <Footer />
-      </div>
+      <LanguageProvider>
+        <div className="min-h-screen bg-white dark:bg-slate-950 transition-colors duration-300 overflow-x-hidden">
+          <Navbar />
+          <main className="overflow-x-hidden">
+            <HeroSection />
+            <AboutSection />
+            <P2MWSection />
+            <SkillsSection />
+            <WebsitesSection />
+            <ProjectsSection />
+            <CertificationsSection />
+            <ContactSection />
+          </main>
+          <Footer />
+        </div>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

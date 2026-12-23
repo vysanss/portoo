@@ -11,6 +11,7 @@ import {
   Calendar,
   BadgeCheck,
 } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 
 const certifications = [
   {
@@ -160,6 +161,7 @@ const certifications = [
 const categories = ['Semua', 'Data & AI', 'Web Development', 'Kewirausahaan', 'Bahasa'];
 
 const CertificationsSection = () => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [activeCategory, setActiveCategory] = useState('Semua');
@@ -246,17 +248,17 @@ const CertificationsSection = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-violet-500/10 to-cyan-500/10 border border-violet-500/20 dark:border-violet-400/20 text-violet-600 dark:text-violet-400 text-xs sm:text-sm font-semibold mb-4">
             <BadgeCheck size={16} />
-            <span>Kredensial & Pelatihan Resmi</span>
+            <span>{t('Kredensial & Pelatihan Resmi')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
-            Lisensi &{' '}
+            {t('Lisensi &')}{' '}
             <span className="bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent">
-              Sertifikasi
+              {t('Sertifikasi')}
             </span>
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-5" />
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Kumpulan sertifikat pelatihan nasional, pengembangan web, kewirausahaan P2MW, dan uji kompetensi bahasa. Klik kartu untuk melihat gambar penuh serta detail materi.
+            {t('Kumpulan sertifikat pelatihan nasional, pengembangan web, kewirausahaan P2MW, dan uji kompetensi bahasa. Klik kartu untuk melihat gambar penuh serta detail materi.')}
           </p>
         </motion.div>
 
@@ -272,7 +274,7 @@ const CertificationsSection = () => {
                   : 'bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200/70 dark:border-slate-700/60'
               }`}
             >
-              {cat}
+              {t(cat)}
             </button>
           ))}
         </div>
@@ -302,7 +304,7 @@ const CertificationsSection = () => {
                   >
                     <img
                       src={cert.slides[0].src}
-                      alt={cert.title}
+                      alt={t(cert.title)}
                       loading="lazy"
                       className="w-full h-full object-contain rounded-lg group-hover:scale-[1.03] transition-transform duration-500"
                     />
@@ -310,7 +312,7 @@ const CertificationsSection = () => {
                     {/* Top Left Category Pill */}
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/70 dark:border-slate-700/70 backdrop-blur-sm">
-                        {cert.category}
+                        {t(cert.category)}
                       </span>
                     </div>
 
@@ -319,7 +321,7 @@ const CertificationsSection = () => {
                       <div className="absolute top-3 right-3">
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-violet-600/90 text-white shadow-sm backdrop-blur-sm">
                           <Layers size={11} />
-                          01 &amp; 02 ({cert.slides.length} Hal)
+                          {t('01 & 02 ({count} Hal)', { count: cert.slides.length })}
                         </span>
                       </div>
                     )}
@@ -328,7 +330,7 @@ const CertificationsSection = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 dark:bg-slate-900/95 text-slate-900 dark:text-white text-xs font-semibold shadow-lg">
                         <Eye size={13} className="text-violet-600 dark:text-violet-400" />
-                        {hasMultiple ? 'Lihat & Slide (01–02)' : 'Lihat Gambar Penuh'}
+                        {t(hasMultiple ? 'Lihat & Slide (01–02)' : 'Lihat Gambar Penuh')}
                       </span>
                     </div>
                   </div>
@@ -339,23 +341,23 @@ const CertificationsSection = () => {
                       <div className="flex items-center justify-between gap-2 text-xs font-semibold text-violet-600 dark:text-violet-400 mb-1.5">
                         <span className="truncate">{cert.issuer}</span>
                         <span className="flex-shrink-0 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px]">
-                          {cert.meta}
+                          {t(cert.meta)}
                         </span>
                       </div>
 
                       <h3 className="text-base font-bold text-slate-900 dark:text-white leading-snug mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">
-                        {cert.title}
+                        {t(cert.title)}
                       </h3>
 
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3 mb-3">
-                        {cert.description}
+                        {t(cert.description)}
                       </p>
                     </div>
 
                     <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                         <Calendar size={12} className="text-cyan-500 flex-shrink-0" />
-                        {cert.date}
+                        {t(cert.date)}
                       </span>
 
                       <button
@@ -363,7 +365,7 @@ const CertificationsSection = () => {
                         className="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 transition-colors cursor-pointer"
                       >
                         <Award size={13} />
-                        Buka Pop-up
+                        {t('Buka Pop-up')}
                       </button>
                     </div>
                   </div>
@@ -397,26 +399,26 @@ const CertificationsSection = () => {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2 mb-0.5">
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-500/10 text-violet-600 dark:text-violet-400">
-                      {selectedCert.category}
+                      {t(selectedCert.category)}
                     </span>
                     <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
                       {selectedCert.issuer}
                     </span>
                     {selectedCert.slides.length > 1 && (
                       <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
-                        Halaman {slideIndex + 1} / {selectedCert.slides.length}
+                        {t('Halaman {page} / {total}', { page: slideIndex + 1, total: selectedCert.slides.length })}
                       </span>
                     )}
                   </div>
                   <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                    {selectedCert.title}
+                    {t(selectedCert.title)}
                   </h4>
                 </div>
 
                 <button
                   onClick={closeModal}
                   className="shrink-0 p-2 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-                  aria-label="Tutup pop-up sertifikat"
+                  aria-label={t('Tutup pop-up sertifikat')}
                 >
                   <X size={18} />
                 </button>
@@ -432,7 +434,7 @@ const CertificationsSection = () => {
                   <motion.img
                     key={currentSlide.src}
                     src={currentSlide.src}
-                    alt={`${selectedCert.title} - ${currentSlide.label}`}
+                    alt={`${t(selectedCert.title)} - ${t(currentSlide.label)}`}
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
@@ -447,14 +449,14 @@ const CertificationsSection = () => {
                     <button
                       onClick={handlePrevSlide}
                       className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 backdrop-blur-sm transition-all shadow-lg hover:scale-110 cursor-pointer"
-                      aria-label="Slide sebelumnya"
+                      aria-label={t('Slide sebelumnya')}
                     >
                       <ChevronLeft size={20} />
                     </button>
                     <button
                       onClick={handleNextSlide}
                       className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-2 sm:p-2.5 rounded-full bg-slate-900/75 hover:bg-slate-900 text-white border border-white/15 backdrop-blur-sm transition-all shadow-lg hover:scale-110 cursor-pointer"
-                      aria-label="Slide selanjutnya"
+                      aria-label={t('Slide selanjutnya')}
                     >
                       <ChevronRight size={20} />
                     </button>
@@ -478,12 +480,12 @@ const CertificationsSection = () => {
                               : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-violet-400'
                           }`}
                         >
-                          {slide.label}
+                          {t(slide.label)}
                         </button>
                       ))}
                     </div>
                     <span className="hidden sm:inline text-[11px] text-slate-400">
-                      Gunakan panah ← → atau geser untuk slide
+                      {t('Gunakan panah ← → atau geser untuk slide')}
                     </span>
                   </div>
                 )}
@@ -491,11 +493,11 @@ const CertificationsSection = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="min-w-0">
                     <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {selectedCert.description}
+                      {t(selectedCert.description)}
                     </p>
                     {selectedCert.credentialId && (
                       <p className="text-[11px] font-mono text-slate-400 dark:text-slate-500 mt-1 truncate">
-                        ID Kredensial: {selectedCert.credentialId}
+                        {t('ID Kredensial: {id}', { id: selectedCert.credentialId })}
                       </p>
                     )}
                   </div>
@@ -507,7 +509,7 @@ const CertificationsSection = () => {
                       rel="noopener noreferrer"
                       className="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-sm transition-colors"
                     >
-                      Verifikasi
+                      {t('Verifikasi')}
                       <ExternalLink size={12} />
                     </a>
                   )}

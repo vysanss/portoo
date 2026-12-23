@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Code2, Lock } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 
 const websites = [
   {
@@ -51,9 +52,11 @@ const websites = [
 ];
 
 const Preview = ({ site }) => {
+  const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
   const shot = site.shots[active];
+  const name = t(site.name);
 
   return (
     <div className={`rounded-3xl bg-gradient-to-br ${site.stage} p-4 sm:p-8`}>
@@ -62,7 +65,7 @@ const Preview = ({ site }) => {
           href={site.url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Buka website ${site.name}`}
+          aria-label={t('Buka website {name}', { name })}
           className="group block rounded-xl overflow-hidden bg-white shadow-2xl shadow-slate-900/25 ring-1 ring-slate-900/10 transition-transform duration-500 motion-safe:hover:-translate-y-1.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-violet-500"
         >
           <div className="flex items-center gap-3 px-3 sm:px-4 h-9 bg-slate-100 dark:bg-slate-800">
@@ -82,7 +85,7 @@ const Preview = ({ site }) => {
               <motion.img
                 key={shot.src}
                 src={shot.src}
-                alt={`Tampilan halaman ${shot.label} di website ${site.name}`}
+                alt={t('Tampilan halaman {page} di website {name}', { page: t(shot.label), name })}
                 width={1440}
                 height={900}
                 loading="lazy"
@@ -100,7 +103,7 @@ const Preview = ({ site }) => {
           <div className="pointer-events-none absolute -right-1 sm:-right-4 -bottom-10 sm:-bottom-14 w-[21%] rounded-[1rem] sm:rounded-[1.4rem] bg-slate-900 p-1 sm:p-1.5 shadow-2xl shadow-slate-900/50">
             <img
               src={site.mobile}
-              alt={`Tampilan ponsel website ${site.name}`}
+              alt={t('Tampilan ponsel website {name}', { name })}
               width={520}
               height={1125}
               loading="lazy"
@@ -110,7 +113,7 @@ const Preview = ({ site }) => {
         )}
       </div>
 
-      <div role="group" aria-label={`Pilih halaman ${site.name}`} className={`mt-4 sm:mt-6 flex flex-wrap gap-2 ${site.mobile ? 'pr-[24%]' : ''}`}>
+      <div role="group" aria-label={t('Pilih halaman {name}', { name })} className={`mt-4 sm:mt-6 flex flex-wrap gap-2 ${site.mobile ? 'pr-[24%]' : ''}`}>
         {site.shots.map((item, i) => (
           <button
             key={item.src}
@@ -123,7 +126,7 @@ const Preview = ({ site }) => {
                 : 'bg-white/60 text-slate-800 hover:bg-white dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/20'
             }`}
           >
-            {item.label}
+            {t(item.label)}
           </button>
         ))}
       </div>
@@ -131,83 +134,91 @@ const Preview = ({ site }) => {
   );
 };
 
-const WebsiteShowcase = ({ site, flipped }) => (
-  <motion.article
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: '-80px' }}
-    transition={{ duration: 0.6, ease: 'easeOut' }}
-    className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-  >
-    <div className={`min-w-0 lg:col-span-7 ${flipped ? 'lg:order-2' : ''}`}>
-      <Preview site={site} />
-    </div>
+const WebsiteShowcase = ({ site, flipped }) => {
+  const { t } = useLanguage();
 
-    <div className="min-w-0 lg:col-span-5">
-      <p className={`text-sm font-semibold mb-2 ${site.accent}`}>{site.kind}</p>
-      <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-balance mb-4">
-        {site.name}
-      </h3>
-      <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
-        {site.description}
-      </p>
-      <ul className="space-y-2.5 mb-6">
-        {site.features.map((feature) => (
-          <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
-            <Check size={16} strokeWidth={3} className={`mt-0.5 flex-shrink-0 ${site.accent}`} />
-            {feature}
-          </li>
-        ))}
-      </ul>
-      <p className="text-sm text-slate-500 dark:text-slate-400 mb-7">{site.stack.join(' · ')}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <a
-          href={site.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white transition-colors ${site.button}`}
-        >
-          Kunjungi website <ArrowUpRight size={16} />
-        </a>
-        <a
-          href={site.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-        >
-          <Code2 size={16} /> Lihat kode
-        </a>
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+      className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+    >
+      <div className={`min-w-0 lg:col-span-7 ${flipped ? 'lg:order-2' : ''}`}>
+        <Preview site={site} />
       </div>
-    </div>
-  </motion.article>
-);
 
-const WebsitesSection = () => (
-  <section id="websites" className="py-20 sm:py-28 px-4 overflow-hidden">
-    <div className="max-w-6xl mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-80px' }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-12 sm:mb-16"
-      >
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
-          Website yang Saya Bangun
-        </h2>
-        <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-4" />
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-          Lihat cuplikan halamannya, lalu buka versi online-nya.
+      <div className="min-w-0 lg:col-span-5">
+        <p className={`text-sm font-semibold mb-2 ${site.accent}`}>{t(site.kind)}</p>
+        <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-balance mb-4">
+          {t(site.name)}
+        </h3>
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+          {t(site.description)}
         </p>
-      </motion.div>
-
-      <div className="space-y-20 sm:space-y-28">
-        {websites.map((site, i) => (
-          <WebsiteShowcase key={site.id} site={site} flipped={i % 2 === 1} />
-        ))}
+        <ul className="space-y-2.5 mb-6">
+          {site.features.map((feature) => (
+            <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+              <Check size={16} strokeWidth={3} className={`mt-0.5 flex-shrink-0 ${site.accent}`} />
+              {t(feature)}
+            </li>
+          ))}
+        </ul>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-7">{site.stack.join(' · ')}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={site.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white transition-colors ${site.button}`}
+          >
+            {t('Kunjungi website')} <ArrowUpRight size={16} />
+          </a>
+          <a
+            href={site.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            <Code2 size={16} /> {t('Lihat kode')}
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
-);
+    </motion.article>
+  );
+};
+
+const WebsitesSection = () => {
+  const { t } = useLanguage();
+
+  return (
+    <section id="websites" className="py-20 sm:py-28 px-4 overflow-hidden">
+      <div className="max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12 sm:mb-16"
+        >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
+            {t('Website yang Saya Bangun')}
+          </h2>
+          <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-4" />
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+            {t('Lihat cuplikan halamannya, lalu buka versi online-nya.')}
+          </p>
+        </motion.div>
+
+        <div className="space-y-20 sm:space-y-28">
+          {websites.map((site, i) => (
+            <WebsiteShowcase key={site.id} site={site} flipped={i % 2 === 1} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 export default WebsitesSection;

@@ -17,6 +17,8 @@ import {
   PackageCheck,
   TrendingUp,
 } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+import RichText from './RichText';
 
 const galleryItems = [
   {
@@ -90,6 +92,7 @@ const galleryItems = [
 const categories = ['Semua', 'Sertifikat', 'Desain & Produk', 'Dokumentasi', 'Branding'];
 
 const P2MWSection = () => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [activeCategory, setActiveCategory] = useState('Semua');
@@ -133,7 +136,7 @@ const P2MWSection = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 to-violet-500/10 border border-amber-500/20 dark:border-amber-400/20 text-amber-600 dark:text-amber-400 text-xs sm:text-sm font-semibold mb-4">
             <Award size={16} className="text-amber-500" />
-            <span>Prestasi Nasional & Kewirausahaan 2024</span>
+            <span>{t('Prestasi Nasional & Kewirausahaan 2024')}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
             P2MW 2024 —{' '}
@@ -143,7 +146,7 @@ const P2MWSection = () => {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-amber-500 to-violet-600 rounded-full mx-auto mb-5" />
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Pencapaian lolos pendanaan nasional Program Pembinaan Mahasiswa Wirausaha Kemendikbudristek 2024 melalui inovasi produk kopi praktis berkualitas tinggi.
+            {t('Pencapaian lolos pendanaan nasional Program Pembinaan Mahasiswa Wirausaha Kemendikbudristek 2024 melalui inovasi produk kopi praktis berkualitas tinggi.')}
           </p>
         </motion.div>
 
@@ -165,22 +168,22 @@ const P2MWSection = () => {
                 </div>
                 <div>
                   <span className="text-xs uppercase tracking-wider font-semibold text-amber-600 dark:text-amber-400">
-                    Tim Kopi Cemplung
+                    {t('Tim Kopi Cemplung')}
                   </span>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-                    Penerima Pendanaan Nasional
+                    {t('Penerima Pendanaan Nasional')}
                   </h3>
                 </div>
               </div>
               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800">
-                Lolos Seleksi Nasional
+                {t('Lolos Seleksi Nasional')}
               </span>
             </div>
 
             {/* User Provided Description */}
             <div className="space-y-4 mb-6">
               <blockquote className="text-base sm:text-lg text-slate-700 dark:text-slate-200 font-medium leading-relaxed bg-white/70 dark:bg-slate-800/50 p-5 rounded-2xl border border-slate-200/80 dark:border-slate-700/60 backdrop-blur-sm">
-                “Saya lolos pendanaan nasional Program Pembinaan Mahasiswa Wirausaha yang diselenggarakan oleh Kemendikbudristek pada tahun 2024, sebagai anggota tim kopi cemplung. Peran saya di tim sebagai Bendahara sekaligus sekretaris, saya mengelola pemasukkan dan pengeluaran serta mencatat dokumen untuk proposal dan laporan akhir.”
+                {t('“Saya lolos pendanaan nasional Program Pembinaan Mahasiswa Wirausaha yang diselenggarakan oleh Kemendikbudristek pada tahun 2024, sebagai anggota tim kopi cemplung. Peran saya di tim sebagai Bendahara sekaligus sekretaris, saya mengelola pemasukkan dan pengeluaran serta mencatat dokumen untuk proposal dan laporan akhir.”')}
               </blockquote>
             </div>
 
@@ -192,10 +195,10 @@ const P2MWSection = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Bendahara Tim
+                    {t('Bendahara Tim')}
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                    Mengelola arus kas, pembukuan anggaran dana hibah, alokasi modal produksi, serta pencatatan cash flow.
+                    {t('Mengelola arus kas, pembukuan anggaran dana hibah, alokasi modal produksi, serta pencatatan cash flow.')}
                   </p>
                 </div>
               </div>
@@ -206,10 +209,10 @@ const P2MWSection = () => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Sekretaris Tim
+                    {t('Sekretaris Tim')}
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
-                    Menyusun dokumen administrasi, berkas proposal pendanaan, laporan kemajuan (monev), serta laporan akhir.
+                    {t('Menyusun dokumen administrasi, berkas proposal pendanaan, laporan kemajuan (monev), serta laporan akhir.')}
                   </p>
                 </div>
               </div>
@@ -232,7 +235,7 @@ const P2MWSection = () => {
                 </div>
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
-                    Penyelenggara
+                    {t('Penyelenggara')}
                   </span>
                   <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
                     Kemendikbudristek / Kemdiktisaintek
@@ -244,7 +247,7 @@ const P2MWSection = () => {
               <div className="mb-5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex items-center justify-center overflow-hidden">
                 <img
                   src="/p2mw/logop2mw.jpg"
-                  alt="Logo P2MW Kemendikbudristek"
+                  alt={t('Logo P2MW Kemendikbudristek')}
                   className="max-h-16 w-auto object-contain"
                   loading="lazy"
                 />
@@ -253,19 +256,24 @@ const P2MWSection = () => {
               {/* User Provided P2MW Program Description */}
               <div className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                 <p>
-                  Program Pembinaan Mahasiswa Wirausaha (P2MW) adalah program pengembangan usaha mahasiswa yang diselenggarakan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (
-                  <a
-                    href="https://p2mw.kemdiktisaintek.go.id/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold text-violet-600 dark:text-violet-400 underline hover:text-violet-800 transition-colors"
-                  >
-                    Kemdiktisaintek / Kemendikbudristek
-                  </a>
-                  ).
+                  <RichText
+                    text={t('Program Pembinaan Mahasiswa Wirausaha (P2MW) adalah program pengembangan usaha mahasiswa yang diselenggarakan oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi (<a>Kemdiktisaintek / Kemendikbudristek</a>).')}
+                    tags={{
+                      a: (text) => (
+                        <a
+                          href="https://p2mw.kemdiktisaintek.go.id/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-violet-600 dark:text-violet-400 underline hover:text-violet-800 transition-colors"
+                        >
+                          {text}
+                        </a>
+                      ),
+                    }}
+                  />
                 </p>
                 <p>
-                  Program ini dirancang khusus untuk memfasilitasi mahasiswa yang memiliki minat dan komitmen untuk berwirausaha agar dapat mengembangkan usahanya ke tingkat yang lebih tinggi dan kompetitif.
+                  {t('Program ini dirancang khusus untuk memfasilitasi mahasiswa yang memiliki minat dan komitmen untuk berwirausaha agar dapat mengembangkan usahanya ke tingkat yang lebih tinggi dan kompetitif.')}
                 </p>
               </div>
             </div>
@@ -278,7 +286,7 @@ const P2MWSection = () => {
                 rel="noopener noreferrer"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-violet-50 text-slate-700 hover:text-violet-600 dark:bg-slate-800 dark:hover:bg-violet-900/30 dark:text-slate-200 dark:hover:text-violet-300 text-xs font-semibold transition-colors duration-200"
               >
-                Website Resmi P2MW
+                {t('Website Resmi P2MW')}
                 <ExternalLink size={12} />
               </a>
             </div>
@@ -298,15 +306,15 @@ const P2MWSection = () => {
               <Award size={18} />
             </div>
             <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">P2MW 2024</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Pendanaan Kemendikbudristek</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('Pendanaan Kemendikbudristek')}</p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
             <div className="w-9 h-9 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 mx-auto flex items-center justify-center mb-2">
               <Users size={18} />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Dual Role</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Bendahara & Sekretaris</p>
+            <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{t('Dual Role')}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('Bendahara & Sekretaris')}</p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
@@ -314,15 +322,15 @@ const P2MWSection = () => {
               <PackageCheck size={18} />
             </div>
             <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Kopi Cemplung</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Coffee in a Drip Bag</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('Coffee in a Drip Bag')}</p>
           </div>
 
           <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-center">
             <div className="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-2">
               <TrendingUp size={18} />
             </div>
-            <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">Validated</p>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Demo & Validasi Pasar</p>
+            <p className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">{t('Validated')}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{t('Demo & Validasi Pasar')}</p>
           </div>
         </motion.div>
 
@@ -332,10 +340,10 @@ const P2MWSection = () => {
             <div>
               <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Sparkles size={22} className="text-amber-500" />
-                Galeri Portofolio & Dokumentasi
+                {t('Galeri Portofolio & Dokumentasi')}
               </h3>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Koleksi bukti sertifikat, desain kemasan, demo produk fisik, dan dokumentasi kegiatan.
+                {t('Koleksi bukti sertifikat, desain kemasan, demo produk fisik, dan dokumentasi kegiatan.')}
               </p>
             </div>
 
@@ -350,7 +358,7 @@ const P2MWSection = () => {
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                 >
-                  {cat}
+                  {t(cat)}
                 </button>
               ))}
             </div>
@@ -379,7 +387,7 @@ const P2MWSection = () => {
                   >
                     <img
                       src={item.src}
-                      alt={item.title}
+                      alt={t(item.title)}
                       loading="lazy"
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                     />
@@ -388,7 +396,7 @@ const P2MWSection = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-white text-xs font-semibold backdrop-blur-md shadow-lg">
                         <Eye size={13} className="text-violet-600 dark:text-violet-400" />
-                        Perbesar Foto
+                        {t('Perbesar Foto')}
                       </span>
                       <span className="text-[11px] font-mono text-slate-300 bg-slate-900/80 px-2 py-0.5 rounded-md">
                         {item.filename}
@@ -398,7 +406,7 @@ const P2MWSection = () => {
                     {/* Top Category Badge */}
                     <div className="absolute top-3 left-3">
                       <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 shadow-sm border border-slate-200/50 dark:border-slate-700/50 backdrop-blur-sm">
-                        {item.badge}
+                        {t(item.badge)}
                       </span>
                     </div>
                   </div>
@@ -407,14 +415,14 @@ const P2MWSection = () => {
                   <div className="p-5 flex flex-col flex-1 justify-between bg-white dark:bg-slate-900">
                     <div>
                       <div className="flex items-center justify-between text-xs text-amber-600 dark:text-amber-400 font-semibold mb-1">
-                        <span>{item.category}</span>
+                        <span>{t(item.category)}</span>
                         <span className="font-mono text-[11px] text-slate-400">{item.filename}</span>
                       </div>
                       <h4 className="text-base font-bold text-slate-900 dark:text-white leading-snug mb-2 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
-                        {item.title}
+                        {t(item.title)}
                       </h4>
                       <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed line-clamp-3">
-                        {item.caption}
+                        {t(item.caption)}
                       </p>
                     </div>
 
@@ -424,9 +432,9 @@ const P2MWSection = () => {
                     >
                       <span className="flex items-center gap-1.5">
                         <CheckCircle2 size={13} className="text-emerald-500" />
-                        Detail Gambar
+                        {t('Detail Gambar')}
                       </span>
-                      <span className="text-[11px] font-mono">Buka Foto ↗</span>
+                      <span className="text-[11px] font-mono">{t('Buka Foto ↗')}</span>
                     </button>
                   </div>
                 </motion.div>
@@ -458,10 +466,10 @@ const P2MWSection = () => {
               <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm z-10">
                 <div className="flex items-center gap-2.5 min-w-0 pr-3">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 flex-shrink-0">
-                    {selectedImage.category}
+                    {t(selectedImage.category)}
                   </span>
                   <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
-                    {selectedImage.title}
+                    {t(selectedImage.title)}
                   </h4>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
@@ -471,7 +479,7 @@ const P2MWSection = () => {
                   <button
                     onClick={() => setSelectedImage(null)}
                     className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors"
-                    aria-label="Tutup foto"
+                    aria-label={t('Tutup foto')}
                   >
                     <X size={18} />
                   </button>
@@ -482,7 +490,7 @@ const P2MWSection = () => {
               <div className="relative flex-1 min-h-[300px] max-h-[60vh] sm:max-h-[68vh] bg-slate-950 flex items-center justify-center p-2 sm:p-4 overflow-hidden">
                 <img
                   src={selectedImage.src}
-                  alt={selectedImage.title}
+                  alt={t(selectedImage.title)}
                   className="max-h-full max-w-full object-contain rounded-lg shadow-lg select-none"
                 />
 
@@ -490,14 +498,14 @@ const P2MWSection = () => {
                 <button
                   onClick={handlePrev}
                   className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/10 backdrop-blur-sm transition-all shadow-lg hover:scale-110"
-                  aria-label="Foto sebelumnya"
+                  aria-label={t('Foto sebelumnya')}
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   onClick={handleNext}
                   className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-slate-900/70 hover:bg-slate-900 text-white border border-white/10 backdrop-blur-sm transition-all shadow-lg hover:scale-110"
-                  aria-label="Foto selanjutnya"
+                  aria-label={t('Foto selanjutnya')}
                 >
                   <ChevronRight size={20} />
                 </button>
@@ -506,7 +514,7 @@ const P2MWSection = () => {
               {/* Modal Caption Area */}
               <div className="p-4 sm:p-5 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-200 dark:border-slate-800">
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {selectedImage.caption}
+                  {t(selectedImage.caption)}
                 </p>
               </div>
             </motion.div>

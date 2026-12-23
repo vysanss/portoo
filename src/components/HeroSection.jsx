@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import { ArrowDown, Download, BookOpen, FolderGit2, Coffee } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
+import RichText from './RichText';
 
 // ── Spinning ring SVG ──────────────────────────────────────────────
 const SpinningRing = () => (
@@ -78,6 +80,8 @@ const fadeUp = {
 };
 
 const HeroSection = () => {
+  const { t } = useLanguage();
+
   return (
     <section
       id="hero"
@@ -104,7 +108,7 @@ const HeroSection = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-500 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500" />
               </span>
-              Available for opportunities
+              {t('Available for opportunities')}
             </motion.div>
 
             {/* Quote ornament */}
@@ -113,8 +117,12 @@ const HeroSection = () => {
               className="mb-4 sm:mb-5 pl-3 sm:pl-4 border-l-4 border-violet-500 dark:border-violet-400"
             >
               <p className="text-sm sm:text-base italic text-slate-500 dark:text-slate-400 leading-relaxed">
-                "Kode yang baik bukan hanya yang berjalan,<br />
-                tapi yang <span className="text-violet-600 dark:text-violet-400 not-italic font-semibold">mudah dipahami dan dipelihara</span>."
+                <RichText
+                  text={t('"Kode yang baik bukan hanya yang berjalan,\ntapi yang <b>mudah dipahami dan dipelihara</b>."')}
+                  tags={{
+                    b: (text) => <span className="text-violet-600 dark:text-violet-400 not-italic font-semibold">{text}</span>,
+                  }}
+                />
               </p>
             </motion.div>
 
@@ -133,7 +141,7 @@ const HeroSection = () => {
               variants={fadeUp} initial="hidden" animate="visible" custom={2}
               className="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-6 sm:mb-8 leading-relaxed"
             >
-              Full Stack Developer & Software Engineer •{' '}
+              {t('Full Stack Developer & Software Engineer')} •{' '}
               <span className="font-medium text-slate-700 dark:text-slate-300">Telkom University</span>
             </motion.p>
 
@@ -149,7 +157,7 @@ const HeroSection = () => {
               <div className="min-w-0">
                 <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">GitHub @vysanss</p>
                 <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white truncate">
-                  <CountUp target={14} duration={1.8} /> Repositories
+                  <CountUp target={14} duration={1.8} /> {t('Repositories')}
                 </p>
               </div>
               <BookOpen size={16} className="ml-2 sm:ml-4 text-slate-400 group-hover:text-violet-500 transition-colors flex-shrink-0" />
@@ -167,7 +175,7 @@ const HeroSection = () => {
                   className="group relative inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-violet-600 text-white font-semibold text-xs sm:text-sm shadow-md shadow-amber-500/20 hover:shadow-lg hover:shadow-amber-500/35 hover:scale-105 transition-all duration-300 text-center"
                 >
                   <Coffee size={16} className="text-amber-200 flex-shrink-0" />
-                  Lihat Portofolio P2MW
+                  {t('Lihat Portofolio P2MW')}
                   <ArrowDown size={15} className="group-hover:translate-y-0.5 transition-transform flex-shrink-0" />
                 </a>
 
@@ -176,7 +184,7 @@ const HeroSection = () => {
                   className="group relative inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-full bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-xs sm:text-sm shadow-md shadow-violet-500/20 hover:shadow-lg hover:shadow-violet-500/35 hover:scale-105 transition-all duration-300 text-center"
                 >
                   <FolderGit2 size={16} className="flex-shrink-0" />
-                  Porto Repository
+                  {t('Porto Repository')}
                   <ArrowDown size={15} className="group-hover:translate-y-0.5 transition-transform flex-shrink-0" />
                 </a>
               </div>
@@ -189,7 +197,7 @@ const HeroSection = () => {
                   className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs sm:text-sm bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-800 hover:border-violet-400 dark:hover:border-violet-600 hover:scale-105 transition-all duration-300 backdrop-blur-sm text-center"
                 >
                   <Download size={15} className="flex-shrink-0" />
-                  Unduh CV Developer
+                  {t('Unduh CV Developer')}
                 </a>
 
                 <a
@@ -198,7 +206,7 @@ const HeroSection = () => {
                   className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-2.5 rounded-full border border-amber-300 dark:border-amber-700/80 text-amber-800 dark:text-amber-200 font-semibold text-xs sm:text-sm bg-amber-50/70 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/40 hover:border-amber-400 dark:hover:border-amber-500 hover:scale-105 transition-all duration-300 backdrop-blur-sm text-center"
                 >
                   <Coffee size={15} className="text-amber-600 dark:text-amber-400 flex-shrink-0" />
-                  Unduh CV Barista
+                  {t('Unduh CV Barista')}
                 </a>
               </div>
             </motion.div>
@@ -236,7 +244,7 @@ const HeroSection = () => {
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse flex-shrink-0" />
                 <div className="flex flex-col items-start gap-0.5 leading-none">
-                  <span>Software Engineer</span>
+                  <span>{t('Software Engineer')}</span>
                   <span className="text-[10px] font-normal text-slate-400 dark:text-slate-500">
                     Telkom University
                   </span>
@@ -254,7 +262,7 @@ const HeroSection = () => {
         transition={{ delay: 1.8, duration: 0.6 }}
         className="hidden md:flex absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-slate-400"
       >
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
+        <span className="text-xs tracking-widest uppercase">{t('Scroll')}</span>
         <motion.div animate={{ y: [0, 8, 0] }} transition={{ repeat: Infinity, duration: 1.5 }}>
           <ArrowDown size={16} />
         </motion.div>

@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { Send, Mail, CheckCircle, AlertCircle, ExternalLink } from 'lucide-react';
+import { useLanguage } from '../hooks/useLanguage';
 
 // ── Social link data ───────────────────────────────────────────────
 const socialLinks = [
@@ -72,6 +73,7 @@ const inputClass = `w-full px-4 py-3 rounded-xl border text-base sm:text-sm font
   transition-all duration-200`;
 
 const ContactSection = () => {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
@@ -97,8 +99,8 @@ const ContactSection = () => {
 
   // Helper: buka Account Chooser Gmail dengan pesan yang sudah terisi
   const openGmail = () => {
-    const subject = `[Portfolio] Pesan dari ${form.name}`;
-    const body = `Halo Luthfi,\n\nNama: ${form.name}\nEmail Pengirim: ${form.email}\n\nPesan:\n${form.message}\n\n---\nDikirim melalui formulir portofolio`;
+    const subject = t('[Portfolio] Pesan dari {name}', form);
+    const body = t('Halo Luthfi,\n\nNama: {name}\nEmail Pengirim: {email}\n\nPesan:\n{message}\n\n---\nDikirim melalui formulir portofolio', form);
     const encodedSubject = encodeURIComponent(subject);
     const encodedBody = encodeURIComponent(body);
     const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=hmluthfihm@gmail.com&su=${encodedSubject}&body=${encodedBody}`;
@@ -112,8 +114,8 @@ const ContactSection = () => {
     const errs = validate();
     if (Object.keys(errs).length > 0) { setErrors(errs); return; }
 
-    const subject = `[Portfolio] Pesan dari ${form.name}`;
-    const body = `Halo Luthfi,\n\nNama: ${form.name}\nEmail Pengirim: ${form.email}\n\nPesan:\n${form.message}\n\n---\nDikirim melalui formulir portofolio`;
+    const subject = t('[Portfolio] Pesan dari {name}', form);
+    const body = t('Halo Luthfi,\n\nNama: {name}\nEmail Pengirim: {email}\n\nPesan:\n{message}\n\n---\nDikirim melalui formulir portofolio', form);
 
     const encodedSubject = encodeURIComponent(subject);
     const encodedBody = encodeURIComponent(body);
@@ -157,21 +159,21 @@ const ContactSection = () => {
           {/* Header */}
           <motion.div variants={fadeUp} className="text-center mb-12 sm:mb-16">
             <p className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-violet-600 dark:text-violet-400 mb-2 sm:mb-3">
-              Hubungi Saya
+              {t('Hubungi Saya')}
             </p>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
-              Let's Work Together
+              {t("Let's Work Together")}
             </h2>
             <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-4" />
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-lg mx-auto">
-              Ada proyek menarik, kolaborasi startup, atau peluang kerja sama? Jangan ragu untuk menghubungi saya.
+              {t('Ada proyek menarik, kolaborasi startup, atau peluang kerja sama? Jangan ragu untuk menghubungi saya.')}
             </p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
             {/* Social Links */}
             <motion.div variants={fadeUp} className="lg:col-span-2 flex flex-col gap-3">
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">Find me on</h3>
+              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-1">{t('Find me on')}</h3>
               {socialLinks.map(({ icon: Icon, label, value, href, color, bg }) => (
                 <motion.a
                   key={label}
@@ -185,7 +187,7 @@ const ContactSection = () => {
                     <Icon />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">{label}</p>
+                    <p className="text-xs text-slate-400 dark:text-slate-500 font-medium">{t(label)}</p>
                     <p className="text-xs sm:text-sm font-semibold truncate">{value}</p>
                   </div>
                 </motion.a>
@@ -197,7 +199,7 @@ const ContactSection = () => {
               <div className="p-5 sm:p-8 rounded-3xl bg-white dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 shadow-sm">
                 <p className="text-xs text-slate-400 dark:text-slate-500 mb-4 flex items-center gap-1.5">
                   <Mail size={12} className="flex-shrink-0" />
-                  <span>Pesan langsung diteruskan ke Gmail: <span className="font-semibold text-violet-500">hmluthfihm@gmail.com</span></span>
+                  <span>{t('Pesan langsung diteruskan ke Gmail:')} <span className="font-semibold text-violet-500">hmluthfihm@gmail.com</span></span>
                 </p>
 
                 {status === 'success' ? (
@@ -210,9 +212,9 @@ const ContactSection = () => {
                       <CheckCircle size={32} className="text-emerald-600 dark:text-emerald-400" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-white">Mengarahkan ke Gmail!</h3>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white">{t('Mengarahkan ke Gmail!')}</h3>
                       <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed">
-                        Halaman compose Gmail telah dibuka dengan subjek, email pengirim ({form.email}), dan pesan Anda yang sudah terisi otomatis.
+                        {t('Halaman compose Gmail telah dibuka dengan subjek, email pengirim ({email}), dan pesan Anda yang sudah terisi otomatis.', { email: form.email })}
                       </p>
                     </div>
 
@@ -222,7 +224,7 @@ const ContactSection = () => {
                         className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-semibold shadow-md shadow-violet-500/20 transition-all cursor-pointer"
                       >
                         <Mail size={14} />
-                        Pilih Akun &amp; Kirim Gmail
+                        {t('Pilih Akun & Kirim Gmail')}
                         <ExternalLink size={12} />
                       </button>
 
@@ -235,31 +237,31 @@ const ContactSection = () => {
                       }}
                       className="mt-2 text-xs font-medium text-violet-600 dark:text-violet-400 hover:underline"
                     >
-                      Kirim pesan lain
+                      {t('Kirim pesan lain')}
                     </button>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
                     <div>
-                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Nama</label>
+                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">{t('Nama')}</label>
                       <input type="text" name="name" value={form.name} onChange={handleChange}
                         placeholder="John Doe"
                         className={`${inputClass} ${errors.name ? 'border-red-400 focus:ring-red-400' : ''}`} />
-                      {errors.name && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{errors.name}</p>}
+                      {errors.name && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{t(errors.name)}</p>}
                     </div>
                     <div>
-                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Anda</label>
+                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">{t('Email Anda')}</label>
                       <input type="email" name="email" value={form.email} onChange={handleChange}
                         placeholder="john@example.com"
                         className={`${inputClass} ${errors.email ? 'border-red-400 focus:ring-red-400' : ''}`} />
-                      {errors.email && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{errors.email}</p>}
+                      {errors.email && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{t(errors.email)}</p>}
                     </div>
                     <div>
-                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Pesan</label>
+                      <label className="block text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 mb-1.5">{t('Pesan')}</label>
                       <textarea name="message" value={form.message} onChange={handleChange} rows={5}
-                        placeholder="Halo! Saya tertarik untuk berkolaborasi..."
+                        placeholder={t('Halo! Saya tertarik untuk berkolaborasi...')}
                         className={`${inputClass} resize-none ${errors.message ? 'border-red-400 focus:ring-red-400' : ''}`} />
-                      {errors.message && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{errors.message}</p>}
+                      {errors.message && <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1"><AlertCircle size={12} />{t(errors.message)}</p>}
                     </div>
                     <motion.button
                       type="submit"
@@ -267,7 +269,7 @@ const ContactSection = () => {
                       whileTap={{ scale: 0.98 }}
                       className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-semibold text-sm shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all duration-300 cursor-pointer"
                     >
-                      <Send size={16} /> Kirim Pesan ke Gmail
+                      <Send size={16} /> {t('Kirim Pesan ke Gmail')}
                     </motion.button>
                   </form>
                 )}

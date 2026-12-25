@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Code2, Lock } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Code2, Lock } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 
 const websites = [
@@ -49,9 +49,32 @@ const websites = [
     accent: 'text-blue-700 dark:text-blue-400',
     button: 'bg-blue-700 hover:bg-blue-800',
   },
+  {
+    id: 'dapoerfoto',
+    name: 'dapoer foto',
+    kind: 'Editor foto online',
+    url: 'https://dapoerfoto.app/',
+    repo: 'https://github.com/vysanss/dapoer_foto',
+    description:
+      'Editor foto gratis yang berjalan langsung di browser. Bisa untuk satu foto atau banyak sekaligus, tanpa daftar akun dan tanpa mengirim foto ke server.',
+    features: [
+      'Hapus latar belakang otomatis',
+      'Potong bebas, atur cahaya, dan watermark',
+      'Ekspor banyak foto sekaligus dalam satu ZIP',
+    ],
+    stack: ['React', 'TypeScript', 'Zustand', 'ONNX Runtime Web'],
+    shots: [
+      { label: 'Beranda', src: '/websites/dapoerfoto-beranda.webp' },
+      { label: 'Editor', src: '/websites/dapoerfoto-editor.webp' },
+    ],
+    mobile: '/websites/dapoerfoto-mobile.webp',
+    stage: 'from-red-300 via-orange-200 to-amber-200 dark:from-red-950 dark:via-orange-900/70 dark:to-slate-900',
+    accent: 'text-red-700 dark:text-red-400',
+    button: 'bg-red-700 hover:bg-red-800',
+  },
 ];
 
-const Preview = ({ site }) => {
+const Preview = ({ site, loading }) => {
   const { t } = useLanguage();
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -59,7 +82,7 @@ const Preview = ({ site }) => {
   const name = t(site.name);
 
   return (
-    <div className={`rounded-3xl bg-gradient-to-br ${site.stage} p-4 sm:p-8`}>
+    <div className={`rounded-3xl overflow-hidden bg-gradient-to-br ${site.stage} p-4 sm:p-6`}>
       <div className="relative">
         <a
           href={site.url}
@@ -88,7 +111,7 @@ const Preview = ({ site }) => {
                 alt={t('Tampilan halaman {page} di website {name}', { page: t(shot.label), name })}
                 width={1440}
                 height={900}
-                loading="lazy"
+                loading={loading}
                 initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.03 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }}
@@ -100,20 +123,20 @@ const Preview = ({ site }) => {
         </a>
 
         {site.mobile && (
-          <div className="pointer-events-none absolute -right-1 sm:-right-4 -bottom-10 sm:-bottom-14 w-[21%] rounded-[1rem] sm:rounded-[1.4rem] bg-slate-900 p-1 sm:p-1.5 shadow-2xl shadow-slate-900/50">
+          <div className="pointer-events-none absolute -right-1 sm:-right-3 -bottom-10 sm:-bottom-12 w-[21%] rounded-[1rem] sm:rounded-[1.4rem] bg-slate-900 p-1 sm:p-1.5 shadow-2xl shadow-slate-900/50">
             <img
               src={site.mobile}
               alt={t('Tampilan ponsel website {name}', { name })}
               width={520}
               height={1125}
-              loading="lazy"
+              loading={loading}
               className="w-full h-auto rounded-[0.8rem] sm:rounded-[1.1rem]"
             />
           </div>
         )}
       </div>
 
-      <div role="group" aria-label={t('Pilih halaman {name}', { name })} className={`mt-4 sm:mt-6 flex flex-wrap gap-2 ${site.mobile ? 'pr-[24%]' : ''}`}>
+      <div role="group" aria-label={t('Pilih halaman {name}', { name })} className={`mt-4 flex flex-wrap gap-2 ${site.mobile ? 'pr-[24%]' : ''}`}>
         {site.shots.map((item, i) => (
           <button
             key={item.src}
@@ -134,30 +157,27 @@ const Preview = ({ site }) => {
   );
 };
 
-const WebsiteShowcase = ({ site, flipped }) => {
+const WebsiteSlide = ({ site, current, loading }) => {
   const { t } = useLanguage();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+    <article
+      inert={!current}
+      className="w-full flex-shrink-0 snap-center snap-always px-3 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center content-start"
     >
-      <div className={`min-w-0 lg:col-span-7 ${flipped ? 'lg:order-2' : ''}`}>
-        <Preview site={site} />
+      <div className="min-w-0 lg:col-span-7">
+        <Preview site={site} loading={loading} />
       </div>
 
       <div className="min-w-0 lg:col-span-5">
         <p className={`text-sm font-semibold mb-2 ${site.accent}`}>{t(site.kind)}</p>
-        <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-balance mb-4">
+        <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-balance mb-3">
           {t(site.name)}
         </h3>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
           {t(site.description)}
         </p>
-        <ul className="space-y-2.5 mb-6">
+        <ul className="space-y-2 mb-4">
           {site.features.map((feature) => (
             <li key={feature} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
               <Check size={16} strokeWidth={3} className={`mt-0.5 flex-shrink-0 ${site.accent}`} />
@@ -165,7 +185,7 @@ const WebsiteShowcase = ({ site, flipped }) => {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-7">{site.stack.join(' · ')}</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">{site.stack.join(' · ')}</p>
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={site.url}
@@ -185,7 +205,96 @@ const WebsiteShowcase = ({ site, flipped }) => {
           </a>
         </div>
       </div>
-    </motion.article>
+    </article>
+  );
+};
+
+const WebsiteSlider = () => {
+  const { t } = useLanguage();
+  const [active, setActive] = useState(0);
+  const trackRef = useRef(null);
+  // Tujuan geser dari tombol; selama belum sampai, posisi scroll tidak mengubah slide aktif.
+  const targetRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const near = useInView(trackRef, { once: true, margin: '600px 0px' });
+
+  const goTo = (index) => {
+    const track = trackRef.current;
+    targetRef.current = index;
+    setActive(index);
+    track.scrollTo({ left: index * track.clientWidth, behavior: reduceMotion ? 'instant' : 'smooth' });
+  };
+
+  const handleScroll = () => {
+    const { scrollLeft, clientWidth } = trackRef.current;
+    const position = scrollLeft / clientWidth;
+    if (targetRef.current !== null) {
+      if (Math.abs(position - targetRef.current) < 0.02) targetRef.current = null;
+      return;
+    }
+    setActive(Math.round(position));
+  };
+
+  const releaseTarget = () => {
+    targetRef.current = null;
+  };
+
+  const arrow =
+    'grid place-items-center w-11 h-11 rounded-full border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 transition-colors enabled:cursor-pointer enabled:hover:bg-slate-100 dark:enabled:hover:bg-slate-800 disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500';
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.6, ease: 'easeOut' }}
+    >
+      <div className="flex items-center justify-between gap-4 mb-5">
+        <div role="group" aria-label={t('Pilih website')} className="hidden md:flex gap-6 min-w-0">
+          {websites.map((site, i) => (
+            <button
+              key={site.id}
+              type="button"
+              aria-pressed={i === active}
+              onClick={() => goTo(i)}
+              className={`py-2 border-b-2 text-sm font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
+                i === active
+                  ? 'border-violet-600 dark:border-violet-400 text-slate-900 dark:text-white'
+                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {t(site.name)}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite" className="md:sr-only min-w-0 truncate text-sm font-semibold text-slate-900 dark:text-white">
+          <span className="mr-2 font-normal tabular-nums text-slate-500 dark:text-slate-400">
+            {active + 1}/{websites.length}
+          </span>
+          {t(websites[active].name)}
+        </p>
+        <div className="flex flex-shrink-0 gap-2">
+          <button type="button" aria-label={t('Website sebelumnya')} disabled={active === 0} onClick={() => goTo(active - 1)} className={arrow}>
+            <ChevronLeft size={20} />
+          </button>
+          <button type="button" aria-label={t('Website berikutnya')} disabled={active === websites.length - 1} onClick={() => goTo(active + 1)} className={arrow}>
+            <ChevronRight size={20} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        onWheel={releaseTarget}
+        onTouchStart={releaseTarget}
+        className="relative -mx-3 flex overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {websites.map((site, i) => (
+          <WebsiteSlide key={site.id} site={site} current={i === active} loading={near ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+    </motion.div>
   );
 };
 
@@ -200,7 +309,7 @@ const WebsitesSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 sm:mb-16"
+          className="text-center mb-8 sm:mb-10"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
             {t('Website yang Saya Bangun')}
@@ -211,11 +320,7 @@ const WebsitesSection = () => {
           </p>
         </motion.div>
 
-        <div className="space-y-20 sm:space-y-28">
-          {websites.map((site, i) => (
-            <WebsiteShowcase key={site.id} site={site} flipped={i % 2 === 1} />
-          ))}
-        </div>
+        <WebsiteSlider />
       </div>
     </section>
   );

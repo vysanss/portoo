@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Code2, Lock } from 'lucide-react';
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Code2, Download, Lock, Minus, Square, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 
 const websites = [
@@ -71,6 +71,30 @@ const websites = [
     stage: 'from-red-300 via-orange-200 to-amber-200 dark:from-red-950 dark:via-orange-900/70 dark:to-slate-900',
     accent: 'text-red-700 dark:text-red-400',
     button: 'bg-red-700 hover:bg-red-800',
+  },
+  {
+    // Aplikasi desktop: `windows` menggantikan `shots`, dan `url` menuju halaman unduhan.
+    id: 'djendela',
+    name: 'djendela',
+    kind: 'Aplikasi Windows',
+    url: 'https://github.com/vysanss/djendela/releases/latest',
+    repo: 'https://github.com/vysanss/djendela',
+    description:
+      'Aplikasi Windows yang menampilkan layar dan suara iPhone atau Android di PC, tanpa perlu memasang aplikasi apa pun di HP.',
+    features: [
+      'iPhone lewat Wi-Fi (AirPlay)',
+      'Android lewat kabel USB atau Wi-Fi, bisa dikontrol dengan mouse',
+      'Layar penuh, selalu di atas aplikasi lain, dan screenshot',
+    ],
+    stack: ['C#', '.NET 10', 'WPF', 'scrcpy', 'UxPlay'],
+    icon: '/websites/djendela-ikon.webp',
+    windows: [
+      { label: 'mode terang', src: '/websites/djendela-terang.webp', bar: 'bg-[#f3ead8] text-[#1d3b33]' },
+      { label: 'mode gelap', src: '/websites/djendela-gelap.webp', bar: 'bg-[#1a2c28] text-[#f3ead8]' },
+    ],
+    stage: 'from-emerald-300 via-emerald-100 to-amber-200 dark:from-emerald-950 dark:via-emerald-900/70 dark:to-slate-900',
+    accent: 'text-emerald-700 dark:text-emerald-400',
+    button: 'bg-emerald-700 hover:bg-emerald-800',
   },
 ];
 
@@ -157,6 +181,37 @@ const Preview = ({ site, loading }) => {
   );
 };
 
+const AppPreview = ({ site, loading }) => {
+  const { t } = useLanguage();
+
+  return (
+    <div className={`rounded-3xl overflow-hidden bg-gradient-to-br ${site.stage} p-4 sm:p-6 flex justify-center gap-[5%]`}>
+      {site.windows.map((win) => (
+        <div
+          key={win.src}
+          className="w-[42%] sm:w-[36%] rounded-lg overflow-hidden shadow-lg shadow-slate-900/25 ring-1 ring-slate-900/15"
+        >
+          <div className={`flex items-center gap-1 sm:gap-1.5 h-6 sm:h-8 px-2 sm:px-2.5 text-[10px] sm:text-[11px] ${win.bar}`} aria-hidden="true">
+            <img src={site.icon} alt="" width={64} height={64} loading={loading} className="w-3.5 h-3.5" />
+            <span className="flex-1 min-w-0 truncate">{site.name}</span>
+            <Minus size={11} className="max-[359px]:hidden" />
+            <Square size={9} className="sm:mx-1" />
+            <X size={12} />
+          </div>
+          <img
+            src={win.src}
+            alt={t('Tampilan aplikasi {name}, {mode}', { name: site.name, mode: t(win.label) })}
+            width={420}
+            height={818}
+            loading={loading}
+            className="block w-full h-auto"
+          />
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const WebsiteSlide = ({ site, current, loading }) => {
   const { t } = useLanguage();
 
@@ -166,7 +221,7 @@ const WebsiteSlide = ({ site, current, loading }) => {
       className="w-full flex-shrink-0 snap-center snap-always px-3 grid lg:grid-cols-12 gap-6 lg:gap-10 items-center content-start"
     >
       <div className="min-w-0 lg:col-span-7">
-        <Preview site={site} loading={loading} />
+        {site.windows ? <AppPreview site={site} loading={loading} /> : <Preview site={site} loading={loading} />}
       </div>
 
       <div className="min-w-0 lg:col-span-5">
@@ -193,7 +248,15 @@ const WebsiteSlide = ({ site, current, loading }) => {
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white transition-colors ${site.button}`}
           >
-            {t('Kunjungi website')} <ArrowUpRight size={16} />
+            {site.windows ? (
+              <>
+                <Download size={16} /> {t('Unduh untuk Windows')}
+              </>
+            ) : (
+              <>
+                {t('Kunjungi website')} <ArrowUpRight size={16} />
+              </>
+            )}
           </a>
           <a
             href={site.repo}
@@ -250,7 +313,7 @@ const WebsiteSlider = () => {
       transition={{ duration: 0.6, ease: 'easeOut' }}
     >
       <div className="flex items-center justify-between gap-4 mb-5">
-        <div role="group" aria-label={t('Pilih website')} className="hidden md:flex gap-6 min-w-0">
+        <div role="group" aria-label={t('Pilih proyek')} className="hidden md:flex gap-6 min-w-0">
           {websites.map((site, i) => (
             <button
               key={site.id}
@@ -274,10 +337,10 @@ const WebsiteSlider = () => {
           {t(websites[active].name)}
         </p>
         <div className="flex flex-shrink-0 gap-2">
-          <button type="button" aria-label={t('Website sebelumnya')} disabled={active === 0} onClick={() => goTo(active - 1)} className={arrow}>
+          <button type="button" aria-label={t('Proyek sebelumnya')} disabled={active === 0} onClick={() => goTo(active - 1)} className={arrow}>
             <ChevronLeft size={20} />
           </button>
-          <button type="button" aria-label={t('Website berikutnya')} disabled={active === websites.length - 1} onClick={() => goTo(active + 1)} className={arrow}>
+          <button type="button" aria-label={t('Proyek berikutnya')} disabled={active === websites.length - 1} onClick={() => goTo(active + 1)} className={arrow}>
             <ChevronRight size={20} />
           </button>
         </div>
@@ -312,11 +375,11 @@ const WebsitesSection = () => {
           className="text-center mb-8 sm:mb-10"
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-3 sm:mb-4">
-            {t('Website yang Saya Bangun')}
+            {t('Website & Aplikasi yang Saya Bangun')}
           </h2>
           <div className="w-16 h-1 bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full mx-auto mb-4" />
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            {t('Lihat cuplikan halamannya, lalu buka versi online-nya.')}
+            {t('Lihat cuplikannya, lalu coba sendiri.')}
           </p>
         </motion.div>
 

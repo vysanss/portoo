@@ -263,11 +263,11 @@ export const translations = {
   'Git & Version Control': [null, 'Git & バージョン管理', 'Git & 버전 관리'],
 
   // ── Websites ─────────────────────────────────────────────────────
-  'Website yang Saya Bangun': ["Websites I've Built", '制作したWebサイト', '제가 만든 웹사이트'],
-  'Lihat cuplikan halamannya, lalu buka versi online-nya.': [
-    'Preview the pages, then open the live version.',
-    'ページのプレビューを見て、公開中のサイトを開いてみてください。',
-    '페이지를 미리 보고 실제 사이트를 열어 보세요.',
+  'Website & Aplikasi yang Saya Bangun': ["Websites & Apps I've Built", '制作したWebサイトとアプリ', '제가 만든 웹사이트와 앱'],
+  'Lihat cuplikannya, lalu coba sendiri.': [
+    'Take a look at the previews, then try them yourself.',
+    'プレビューを見て、実際に試してみてください。',
+    '미리 보기를 살펴보고 직접 사용해 보세요.',
   ],
   'Kunjungi website': ['Visit website', 'サイトを見る', '웹사이트 방문'],
   'Lihat kode': ['View code', 'コードを見る', '코드 보기'],
@@ -279,9 +279,30 @@ export const translations = {
   ],
   'Tampilan ponsel website {name}': ['Mobile view of the {name} website', '{name}のサイトのモバイル表示', '{name} 웹사이트의 모바일 화면'],
   'Pilih halaman {name}': ['Choose a {name} page', '{name}のページを選択', '{name} 페이지 선택'],
-  'Pilih website': ['Choose a website', 'サイトを選択', '웹사이트 선택'],
-  'Website sebelumnya': ['Previous website', '前のサイト', '이전 웹사이트'],
-  'Website berikutnya': ['Next website', '次のサイト', '다음 웹사이트'],
+  'Pilih proyek': ['Choose a project', 'プロジェクトを選択', '프로젝트 선택'],
+  'Proyek sebelumnya': ['Previous project', '前のプロジェクト', '이전 프로젝트'],
+  'Proyek berikutnya': ['Next project', '次のプロジェクト', '다음 프로젝트'],
+  'Unduh untuk Windows': ['Download for Windows', 'Windows版をダウンロード', 'Windows용 다운로드'],
+  'Tampilan aplikasi {name}, {mode}': ['The {name} app in {mode}', '{name}アプリの画面（{mode}）', '{name} 앱 화면({mode})'],
+  'mode terang': ['light mode', 'ライトモード', '라이트 모드'],
+  'mode gelap': ['dark mode', 'ダークモード', '다크 모드'],
+  'Aplikasi Windows': ['Windows app', 'Windowsアプリ', 'Windows 앱'],
+  'Aplikasi Windows yang menampilkan layar dan suara iPhone atau Android di PC, tanpa perlu memasang aplikasi apa pun di HP.': [
+    'A Windows app that brings the screen and sound of an iPhone or Android phone to your PC, with nothing to install on the phone.',
+    'iPhoneやAndroidの画面と音声をPCに映すWindowsアプリ。スマートフォン側へのアプリのインストールは不要です。',
+    'iPhone이나 Android의 화면과 소리를 PC에서 보여 주는 Windows 앱입니다. 휴대폰에는 아무 앱도 설치할 필요가 없습니다.',
+  ],
+  'iPhone lewat Wi-Fi (AirPlay)': ['iPhone over Wi-Fi (AirPlay)', 'iPhoneはWi-Fi（AirPlay）で接続', 'iPhone은 Wi-Fi(AirPlay)로 연결'],
+  'Android lewat kabel USB atau Wi-Fi, bisa dikontrol dengan mouse': [
+    'Android over USB or Wi-Fi, with mouse control',
+    'AndroidはUSBケーブルまたはWi-Fiで接続、マウス操作に対応',
+    'Android는 USB 케이블이나 Wi-Fi로 연결, 마우스로 조작 가능',
+  ],
+  'Layar penuh, selalu di atas aplikasi lain, dan screenshot': [
+    'Full screen, always on top, and screenshots',
+    '全画面表示、常に手前に表示、スクリーンショット',
+    '전체 화면, 항상 위에 표시, 스크린샷',
+  ],
   'Editor foto online': ['Online photo editor', 'オンライン写真エディター', '온라인 사진 편집기'],
   'Editor foto gratis yang berjalan langsung di browser. Bisa untuk satu foto atau banyak sekaligus, tanpa daftar akun dan tanpa mengirim foto ke server.': [
     'A free photo editor that runs right in the browser. Edit one photo or many at once, with no account and no uploading photos to a server.',
